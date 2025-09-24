@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Product Showcase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🛍️ E-Commerce Product Showcase</h1>
+    <div class="filter-buttons">
+      <button data-category="all" class="active">All</button>
+      <button data-category="electronics">Electronics</button>
+      <button data-category="clothing">Clothing</button>
+      <button data-category="accessories">Accessories</button>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search products...">
+      <ul id="suggestions" class="suggestions"></ul>
+    </div>
+
+    <!-- Cart Icon -->
+    <a href="cart.html" class="cart-link">
+      🛒 Cart (<span id="cart-count">0</span>)
+    </a>
+  </header>
+
+  <section class="product-gallery">
+    <div class="product-card" data-category="electronics">
+      <img src="images/phone.png" alt="Smartphone">
+      <h3>Smartphone</h3>
+      <p>$550</p>
+      <button class="buy-btn" data-name="Smartphone" data-price="550">Add to Cart</button>
+    </div>
+    <div class="product-card" data-category="electronics">
+      <img src="images/laptop.png" alt="Laptop">
+      <h3>Laptop</h3>
+      <p>$1200</p>
+      <button class="buy-btn" data-name="Laptop" data-price="1200">Add to Cart</button>
+    </div>
+    <div class="product-card" data-category="clothing">
+      <img src="images/tshirt.png" alt="T-Shirt">
+      <h3>Cotton T-Shirt</h3>
+      <p>$25</p>
+      <button class="buy-btn" data-name="Cotton T-Shirt" data-price="25">Add to Cart</button>
+    </div>
+    <div class="product-card" data-category="accessories">
+      <img src="images/watch.png" alt="Wrist Watch">
+      <h3>Wrist Watch</h3>
+      <p>$80</p>
+      <button class="buy-btn" data-name="Wrist Watch" data-price="80">Add to Cart</button>
+    </div>
+    <div class="product-card" data-category="clothing">
+      <img src="images/jacket.png" alt="Jacket">
+      <h3>Leather Jacket</h3>
+      <p>$150</p>
+      <button class="buy-btn" data-name="Leather Jacket" data-price="150">Add to Cart</button>
+    </div>
+  </section>
+
+  <p id="no-results" style="display:none;">❌ No results found</p>
+
+  <script src="script.js"></script>
+<div style="text-align:center; margin:20px;"><a href="reviews.html"><button>Go to Reviews</button></a></div>
+</body>
+</html>
