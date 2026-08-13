@@ -1,69 +1,353 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-Commerce Product Showcase</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trendmart | Modern E-commerce</title>
+    <meta
+      name="description"
+      content="Trendmart is a modern shopping experience for electronics, fashion, home, and lifestyle essentials."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="home">
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="#home" class="brand" aria-label="Trendmart home">
+          <span class="brand-mark">T</span>
+          <span>Trendmart</span>
+        </a>
 
-  <header>
-    <h1>🛍️ Trendmart Product Showcase</h1>
-    <div class="filter-buttons">
-      <button data-category="all" class="active">All</button>
-      <button data-category="electronics">Electronics</button>
-      <button data-category="clothing">Clothing</button>
-      <button data-category="accessories">Accessories</button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#categories">Categories</a>
+          <a href="#reviews">Reviews</a>
+          <a href="cart.html">Cart</a>
+        </nav>
+
+        <div class="header-actions">
+          <label class="search-shell" aria-label="Search products">
+            <span>⌕</span>
+            <input id="global-search" type="search" placeholder="Search products" />
+          </label>
+
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">
+            ☀️
+          </button>
+
+          <button class="icon-button" id="wishlist-button" type="button" aria-label="Wishlist">
+            ♡ <span id="wishlist-count">0</span>
+          </button>
+
+          <button class="icon-button cart-button" id="cart-button" type="button" aria-label="Cart">
+            🛒 <span id="cart-count">0</span>
+          </button>
+
+          <button class="login-button" id="auth-button" type="button">Login</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Fresh arrivals • free shipping</span>
+            <h1>Upgrade your everyday essentials.</h1>
+            <p>
+              Discover premium tech, curated fashion, and home picks designed for smarter days and effortless living.
+            </p>
+            <div class="hero-actions">
+              <a href="#shop" class="primary-button">Shop now</a>
+              <a href="#featured" class="secondary-button">Explore products</a>
+            </div>
+            <ul class="hero-metrics" aria-label="Store stats">
+              <li><strong>20k+</strong><span>happy shoppers</span></li>
+              <li><strong>4.9/5</strong><span>average rating</span></li>
+              <li><strong>2-day</strong><span>delivery</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-label="Featured product collage">
+            <div class="product-showcase-card main-card">
+              <img src="images/laptop.png" alt="Laptop" />
+              <div>
+                <span>Featured deal</span>
+                <strong>AeroBook Pro</strong>
+              </div>
+            </div>
+            <div class="floating-tag floating-tag-one">-30% Off</div>
+            <div class="floating-tag floating-tag-two">New season</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories" id="categories">
+        <div class="container section-header">
+          <div>
+            <p class="section-label">Browse by category</p>
+            <h2>Top categories</h2>
+          </div>
+        </div>
+
+        <div class="container category-grid">
+          <button class="category-card active" type="button" data-category="all">
+            <span class="category-icon">✦</span>
+            <span>All</span>
+          </button>
+          <button class="category-card" type="button" data-category="electronics">
+            <span class="category-icon">📱</span>
+            <span>Electronics</span>
+          </button>
+          <button class="category-card" type="button" data-category="fashion">
+            <span class="category-icon">👕</span>
+            <span>Fashion</span>
+          </button>
+          <button class="category-card" type="button" data-category="shoes">
+            <span class="category-icon">👟</span>
+            <span>Shoes</span>
+          </button>
+          <button class="category-card" type="button" data-category="accessories">
+            <span class="category-icon">⌚</span>
+            <span>Accessories</span>
+          </button>
+          <button class="category-card" type="button" data-category="beauty">
+            <span class="category-icon">💄</span>
+            <span>Beauty</span>
+          </button>
+          <button class="category-card" type="button" data-category="home">
+            <span class="category-icon">🏠</span>
+            <span>Home</span>
+          </button>
+          <button class="category-card" type="button" data-category="sports">
+            <span class="category-icon">🏅</span>
+            <span>Sports</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="featured-products" id="featured">
+        <div class="container section-header">
+          <div>
+            <p class="section-label">Hand-picked picks</p>
+            <h2>Featured products</h2>
+          </div>
+          <a href="#shop" class="text-link">View all products</a>
+        </div>
+        <div class="container" id="featured-products" aria-live="polite"></div>
+      </section>
+
+      <section class="promo-strip">
+        <div class="container promo-grid">
+          <div class="promo-card promo-card--accent">
+            <span class="mini-label">Weekend deal</span>
+            <h3>Save up to 40% on select tech.</h3>
+            <p>Smart home upgrades and productivity essentials for less.</p>
+          </div>
+          <div class="promo-card promo-card--neutral">
+            <span class="mini-label">New arrivals</span>
+            <h3>Fresh looks for the season.</h3>
+            <p>Shop trending styles curated for comfort and confidence.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shop-section" id="shop">
+        <div class="container section-header">
+          <div>
+            <p class="section-label">Smart shopping</p>
+            <h2>Discover new favorites</h2>
+          </div>
+        </div>
+
+        <div class="container shop-layout">
+          <aside class="filters-panel" aria-label="Product filters">
+            <div class="filter-box">
+              <h3>Filters</h3>
+              <label class="field-label" for="price-filter">Max price</label>
+              <input id="price-filter" type="range" min="30" max="1500" step="10" value="1500" />
+              <div class="price-row"><span>Budget</span><strong id="price-output">$1,500</strong></div>
+            </div>
+
+            <div class="filter-box">
+              <h3>Rating</h3>
+              <div class="rating-options" aria-label="Filter by rating">
+                <button type="button" class="rating-button active" data-rating="0">Any</button>
+                <button type="button" class="rating-button" data-rating="4">4★ & up</button>
+                <button type="button" class="rating-button" data-rating="4.5">4.5★ & up</button>
+              </div>
+            </div>
+          </aside>
+
+          <div class="shop-panel">
+            <div class="shop-toolbar">
+              <label class="shop-search" aria-label="Shop search">
+                <span>⌕</span>
+                <input id="shop-search" type="search" placeholder="Search products" />
+              </label>
+
+              <label class="sort-select" aria-label="Sort products">
+                <span>Sort by</span>
+                <select id="sort-select">
+                  <option value="featured">Featured</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Customer rating</option>
+                  <option value="name">Name</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="product-grid" class="product-grid" aria-live="polite"></div>
+            <div id="empty-state" class="empty-state hidden">No products match your filters. Try another search.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="insights">
+        <div class="container insight-grid">
+          <article>
+            <span>🚚</span>
+            <h3>Fast delivery</h3>
+            <p>Same-day dispatch on best-selling essentials.</p>
+          </article>
+          <article>
+            <span>🔒</span>
+            <h3>Secure checkout</h3>
+            <p>Protected payment flows and trusted shopping.</p>
+          </article>
+          <article>
+            <span>💬</span>
+            <h3>Customer-first support</h3>
+            <p>Friendly help for every step of your order.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="reviews-section" id="reviews">
+        <div class="container section-header">
+          <div>
+            <p class="section-label">What customers say</p>
+            <h2>Recent reviews</h2>
+          </div>
+        </div>
+
+        <div class="container reviews-layout">
+          <div class="review-summary-card">
+            <h3>4.9 out of 5</h3>
+            <p>Based on 2,400+ verified customer ratings.</p>
+            <div class="review-stars">★★★★★</div>
+            <ul id="mini-review-list" class="mini-review-list"></ul>
+          </div>
+
+          <form id="customer-review-form" class="review-form">
+            <h3>Leave a review</h3>
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Your name" required />
+            </label>
+            <label>
+              <span>Product</span>
+              <select name="product" id="review-product-select" required></select>
+            </label>
+            <label>
+              <span>Rating</span>
+              <select name="rating" required>
+                <option value="5">5 stars</option>
+                <option value="4">4 stars</option>
+                <option value="3">3 stars</option>
+                <option value="2">2 stars</option>
+                <option value="1">1 star</option>
+              </select>
+            </label>
+            <label>
+              <span>Comment</span>
+              <textarea name="comment" rows="4" placeholder="Tell us what you loved or what could be improved" required></textarea>
+            </label>
+            <button type="submit" class="primary-button full-width">Submit review</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="cart-drawer" aria-label="Shopping cart">
+      <div class="drawer-header">
+        <h3>Your cart</h3>
+        <button type="button" class="close-drawer" data-close="cart-drawer">✕</button>
+      </div>
+      <div id="drawer-cart-items" class="drawer-list"></div>
+      <div class="drawer-summary">
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <strong id="drawer-subtotal">$0.00</strong>
+        </div>
+        <label class="coupon-row">
+          <span>Coupon</span>
+          <input id="coupon-code" type="text" placeholder="TREND10" />
+        </label>
+        <button type="button" class="secondary-button full-width" id="apply-coupon">Apply</button>
+        <button type="button" class="primary-button full-width" id="checkout-button">Checkout</button>
+      </div>
+    </aside>
+
+    <aside class="drawer" id="wishlist-drawer" aria-label="Wishlist">
+      <div class="drawer-header">
+        <h3>Wishlist</h3>
+        <button type="button" class="close-drawer" data-close="wishlist-drawer">✕</button>
+      </div>
+      <div id="drawer-wishlist-items" class="drawer-list"></div>
+    </aside>
+
+    <div class="modal hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="modal-card">
+        <button type="button" class="close-modal" data-close="auth-modal">✕</button>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-mode="login">Login</button>
+          <button type="button" class="auth-tab" data-auth-mode="register">Register</button>
+        </div>
+
+        <form id="login-form" class="auth-form active">
+          <h3 id="auth-title">Welcome back</h3>
+          <label>
+            <span>Email</span>
+            <input type="email" id="login-email" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="login-password" required />
+          </label>
+          <button type="submit" class="primary-button full-width">Login</button>
+        </form>
+
+        <form id="register-form" class="auth-form">
+          <h3>Create account</h3>
+          <label>
+            <span>Full name</span>
+            <input type="text" id="register-name" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" id="register-email" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="register-password" required />
+          </label>
+          <button type="submit" class="primary-button full-width">Create account</button>
+        </form>
+      </div>
     </div>
 
-    <div class="search-box">
-      <input type="text" id="search-input" placeholder="Search products...">
-      <ul id="suggestions" class="suggestions"></ul>
+    <div class="modal hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <div class="modal-card product-modal-card">
+        <button type="button" class="close-modal" data-close="product-modal">✕</button>
+        <div id="product-modal-content"></div>
+      </div>
     </div>
 
-    <!-- Cart Icon -->
-    <a href="cart.html" class="cart-link">
-      🛒 Cart (<span id="cart-count">0</span>)
-    </a>
-  </header>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <section class="product-gallery">
-    <div class="product-card" data-category="electronics">
-      <img src="images/phone.png" alt="Smartphone">
-      <h3>Smartphone</h3>
-      <p>$550</p>
-      <button class="buy-btn" data-name="Smartphone" data-price="550">Add to Cart</button>
-    </div>
-    <div class="product-card" data-category="electronics">
-      <img src="images/laptop.png" alt="Laptop">
-      <h3>Laptop</h3>
-      <p>$1200</p>
-      <button class="buy-btn" data-name="Laptop" data-price="1200">Add to Cart</button>
-    </div>
-    <div class="product-card" data-category="clothing">
-      <img src="images/tshirt.png" alt="T-Shirt">
-      <h3>Cotton T-Shirt</h3>
-      <p>$25</p>
-      <button class="buy-btn" data-name="Cotton T-Shirt" data-price="25">Add to Cart</button>
-    </div>
-    <div class="product-card" data-category="accessories">
-      <img src="images/watch.png" alt="Wrist Watch">
-      <h3>Wrist Watch</h3>
-      <p>$80</p>
-      <button class="buy-btn" data-name="Wrist Watch" data-price="80">Add to Cart</button>
-    </div>
-    <div class="product-card" data-category="clothing">
-      <img src="images/jacket.png" alt="Jacket">
-      <h3>Leather Jacket</h3>
-      <p>$150</p>
-      <button class="buy-btn" data-name="Leather Jacket" data-price="150">Add to Cart</button>
-    </div>
-  </section>
-
-  <p id="no-results" style="display:none;">❌ No results found</p>
-
-  <script src="script.js"></script>
-<div style="text-align:center; margin:20px;"><a href="reviews.html"><button>Go to Reviews</button></a></div>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>

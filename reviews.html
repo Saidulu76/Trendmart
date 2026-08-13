@@ -1,40 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Reviews</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h3 style="text-align:center;">Customer Reviews</h3>
-  <div class="review-section" data-product-id="{productId}">
-    <label for="product-select">Choose a product:</label>
-    <select id="product-select">
-      <option value="phone">Phone</option>
-      <option value="laptop">Laptop</option>
-      <option value="watch">Watch</option>
-      <option value="tshirt">T-Shirt</option>
-      <option value="jacket">Jacket</option>
-    </select>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trendmart Reviews</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="reviews">
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">T</span>
+          <span>Trendmart</span>
+        </a>
+        <nav class="main-nav">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#shop">Shop</a>
+          <a href="cart.html">Cart</a>
+        </nav>
+      </div>
+    </header>
 
-    <form id="review-form">
-      <input type="text" id="reviewer-name" placeholder="Your Name" required><br>
-      <select id="review-rating" required>
-        <option value="">Rating</option>
-        <option value="5">⭐⭐⭐⭐⭐</option>
-        <option value="4">⭐⭐⭐⭐</option>
-        <option value="3">⭐⭐⭐</option>
-        <option value="2">⭐⭐</option>
-        <option value="1">⭐</option>
-      </select><br>
-      <textarea id="review-comment" placeholder="Write your review..." required></textarea><br>
-      <button type="submit">Submit Review</button><br>
-    </form>
+    <main class="reviews-page">
+      <div class="container reviews-shell">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Customer feedback</p>
+            <h2>Product reviews</h2>
+          </div>
+        </div>
 
-    <div id="review-list"></div>
-  </div>
+        <div class="reviews-layout">
+          <div class="review-side-panel">
+            <h3>Popular products</h3>
+            <div id="review-product-list" class="review-product-list"></div>
+          </div>
 
-  <script src="script.js"></script>
-</body>
+          <form id="review-form" class="review-form review-form--page">
+            <h3>Write a review</h3>
+            <label>
+              <span>Name</span>
+              <input type="text" id="reviewer-name" placeholder="Your name" required />
+            </label>
+            <label>
+              <span>Product</span>
+              <select id="product-select" required></select>
+            </label>
+            <label>
+              <span>Rating</span>
+              <select id="review-rating" required>
+                <option value="">Select rating</option>
+                <option value="5">⭐⭐⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="1">⭐</option>
+              </select>
+            </label>
+            <label>
+              <span>Comment</span>
+              <textarea id="review-comment" rows="5" placeholder="Share your experience" required></textarea>
+            </label>
+            <button type="submit" class="primary-button full-width">Submit review</button>
+          </form>
+        </div>
+
+        <div class="review-feed" id="review-list"></div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
 </html>

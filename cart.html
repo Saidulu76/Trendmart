@@ -1,24 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Cart</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trendmart Cart</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="cart">
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">T</span>
+          <span>Trendmart</span>
+        </a>
 
-  <header>
-    <h1>🛒 Your Shopping Cart</h1>
-    <a href="index.html">⬅️ Back to Products</a>
-  </header>
+        <nav class="main-nav">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#shop">Shop</a>
+          <a href="index.html#categories">Categories</a>
+          <a href="reviews.html">Reviews</a>
+        </nav>
 
-  <section class="cart-page">
-    <ul id="cart-items"></ul>
-    <p id="cart-total">Total: $0</p>
-    <button id="checkout-btn">Checkout</button>
-  </section>
+        <div class="header-actions">
+          <button class="login-button" id="auth-button" type="button">Login</button>
+        </div>
+      </div>
+    </header>
 
-  <script src="cart.js"></script>
-</body>
+    <main class="checkout-page">
+      <div class="container cart-shell">
+        <section class="cart-panel">
+          <div class="section-header cart-header">
+            <div>
+              <p class="section-label">Shopping bag</p>
+              <h2>Your cart</h2>
+            </div>
+            <a href="index.html#shop" class="text-link">Continue shopping</a>
+          </div>
+          <div id="cart-items" class="cart-items"></div>
+        </section>
+
+        <aside class="summary-panel">
+          <h3>Order summary</h3>
+          <div class="summary-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+          <div class="summary-row"><span>Shipping</span><strong>Free</strong></div>
+          <div class="summary-row"><span>Tax</span><strong>$0.00</strong></div>
+          <label class="coupon-row">
+            <span>Coupon</span>
+            <input id="coupon-code" type="text" placeholder="TREND10" />
+          </label>
+          <button type="button" class="secondary-button full-width" id="apply-coupon">Apply coupon</button>
+          <div class="summary-row total-row"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+          <button type="button" class="primary-button full-width" id="checkout-btn">Proceed to checkout</button>
+        </aside>
+      </div>
+    </main>
+
+    <script src="cart.js"></script>
+  </body>
 </html>
